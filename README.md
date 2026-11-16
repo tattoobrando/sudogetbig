@@ -92,8 +92,9 @@ any username, no password, no shell — just the SwoleOS terminal app with the l
 
 ## Gains Support Line (phone)
 
-`phone/` holds a real phone line on Amazon Connect: a menu of leg day excuses, PR judging, fake
-spotter hold music and a hidden calves department. See [`phone/README.md`](phone/README.md).
+A real phone number on Twilio. Twilio calls `/api/phone` for each step and `src/lib/phone.ts`
+answers with the menu: leg day excuses, PR judging, a fake spotter hold and a hidden calves
+department. Setup is in [`phone/README.md`](phone/README.md).
 
 ## Stack
 
@@ -146,10 +147,11 @@ src/
     ...                     random, storage, clipboard, report, eggs, fortunes
   app/lifts                 the lift log page
   app/api/lifts             GET summary JSON · POST iPhone sync
+  app/api/phone             Twilio webhook for the Gains Support Line
   app/cli, cli/lifts, install, github/[user], neofetch, fortune, help    curl endpoints
 scripts/lifts.mjs           Liftoff CSV → src/data/lifts.json
 ssh/                        ssh gains.sudogetbig.com (runs on the droplet)
-phone/                      Gains Support Line (Amazon Connect flow + setup script)
+phone/                      Gains Support Line setup notes (menu lives in src/lib/phone.ts)
   proxy.ts                  routes curl/wget/HTTPie/PowerShell to the text version
 ```
 
