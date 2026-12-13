@@ -2,6 +2,7 @@ import { GainsProvider } from "@/components/providers/GainsProvider";
 import Nav from "@/components/sections/Nav";
 import Hero from "@/components/sections/Hero";
 import HealthStrip from "@/components/sections/HealthStrip";
+import ExplodedView from "@/components/sections/ExplodedView";
 import ControlPanel from "@/components/sections/ControlPanel";
 import Installer from "@/components/sections/Installer";
 import Modules from "@/components/sections/Modules";
@@ -25,6 +26,7 @@ export default function Home() {
       <main>
         <Hero />
         <HealthStrip />
+        <ExplodedView />
         <ControlPanel />
         <Installer />
         <Modules />
