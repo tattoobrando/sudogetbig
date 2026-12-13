@@ -174,6 +174,8 @@ export function summarize(csv, now = new Date()) {
       sessions: new Set(rs.map((r) => r.date)).size,
       first: day(rs[0].date),
       last: day(rs[rs.length - 1].date),
+    // sets per training day, for the muscle map's time windows
+    days: [...rs.reduce((m, r) => m.set(day(r.date), (m.get(day(r.date)) ?? 0) + 1), new Map())],
     };
     if (best.size < 4) {
       lifts.push({ ...base, best_reps: Math.max(0, ...rs.map((r) => r.n)) });

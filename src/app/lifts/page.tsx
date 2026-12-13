@@ -3,6 +3,7 @@ import Link from "next/link";
 import { DowBars, GroupBars, LegsBars, Panel, WeeklyBars } from "@/components/lifts/Charts";
 import LiftExplorer from "@/components/lifts/LiftExplorer";
 import Heatmap from "@/components/lifts/Heatmap";
+import AnatomyMap from "@/components/lifts/AnatomyMap";
 import { compact, findings, fmtDate, legsTrend, LOG, nf, TRACKED } from "@/lib/lifts";
 
 export const metadata: Metadata = {
@@ -69,6 +70,15 @@ export default function LiftsPage() {
           </ul>
         </section>
       ) : null}
+
+      <Panel
+        id="anatomy"
+        title="muscle map"
+        kicker="Every muscle, lit by how much root actually trains it. Pick a window, scrub month by month, or tap a muscle. Watch the legs."
+        className="mt-4"
+      >
+        <AnatomyMap />
+      </Panel>
 
       <Panel
         id="calendar"

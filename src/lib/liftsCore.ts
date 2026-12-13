@@ -23,6 +23,8 @@ export interface Lift {
   series?: [string, number][];
   /** Only on bodyweight / rarely-weighted lifts. */
   best_reps?: number;
+  /** Sets per training day (exports synced after Dec 2026). */
+  days?: [string, number][];
 }
 export type TrackedLift = Lift & Required<Pick<Lift, "start" | "recent" | "best" | "best_date" | "change_pct" | "heaviest" | "series">>;
 

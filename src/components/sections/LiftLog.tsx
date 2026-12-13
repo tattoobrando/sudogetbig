@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ArrowRight, TerminalSquare } from "lucide-react";
 import SectionHead from "@/components/ui/SectionHead";
 import Heatmap from "@/components/lifts/Heatmap";
+import AnatomyMap from "@/components/lifts/AnatomyMap";
 import { useGains } from "@/components/providers/GainsProvider";
 import { compact, findLift, fmtDate, legsTrend, LOG, nf, pct, solidLifts, type TrackedLift } from "@/lib/lifts";
 
@@ -91,6 +92,16 @@ export default function LiftLog() {
               </li>
             ))}
           </ul>
+        </div>
+      </div>
+
+      <div className="mt-4 rounded-xl border border-line bg-panel p-4 sm:p-5">
+        <div className="flex items-baseline justify-between gap-3">
+          <h3 className="text-[13px] font-bold uppercase tracking-[0.14em] text-cyan">muscle map</h3>
+          <span className="text-[11.5px] text-dim">brightness = how much it gets trained</span>
+        </div>
+        <div className="mt-4">
+          <AnatomyMap compact />
         </div>
       </div>
 
